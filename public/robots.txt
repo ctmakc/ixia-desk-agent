@@ -1,0 +1,6 @@
+# desk.ixia.online: live demo of IXIA Desk Agent
+User-agent: *
+Disallow: /api/
+Allow: /
+
+Sitemap: https://desk.ixia.online/sitemap.xml

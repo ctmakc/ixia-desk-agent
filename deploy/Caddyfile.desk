@@ -1,0 +1,28 @@
+# /etc/caddy/Caddyfile on the desk VM (155.138.147.8). Reload: systemctl reload caddy
+desk.ixia.online {
+  # gzip/zstd for pages and text files; the run stream (text/event-stream) and images stay as they are
+  encode zstd gzip {
+    match {
+      header Content-Type text/html*
+      header Content-Type text/css*
+      header Content-Type text/plain*
+      header Content-Type text/javascript*
+      header Content-Type application/json*
+      header Content-Type application/xml*
+      header Content-Type image/svg+xml*
+      header Content-Type image/x-icon*
+    }
+  }
+  header {
+    Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    X-Frame-Options "DENY"
+    Cross-Origin-Opener-Policy "same-origin"
+    X-Content-Type-Options "nosniff"
+    Referrer-Policy "strict-origin-when-cross-origin"
+    Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    -Via
+  }
+  reverse_proxy 127.0.0.1:8080 {
+    flush_interval -1
+  }
+}

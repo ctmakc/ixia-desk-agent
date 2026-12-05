@@ -46,6 +46,21 @@ const staffOk = (req: http.IncomingMessage) => {
 };
 const strip = (r: any) => ({ ...r, events: r.events?.map((e: any) => ({ ...e, shot: e.shot ? true : undefined })), approval: r.approval ? { ...r.approval, shot: !!r.approval.shot } : undefined });
 
+const TYPES: Record<string, string> = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml',
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon', '.json': 'application/json',
+  '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8',
+};
+// HTML and text files are revalidated; assets requested with ?v=<hash> are cached for a year, other assets for a day.
+function sendFile(req: http.IncomingMessage, res: http.ServerResponse, f: string, code: number, versioned: boolean) {
+  const ext = path.extname(f);
+  const cache = ext === '.html' || ext === '.txt' || ext === '.xml' ? 'no-cache' : versioned ? 'public, max-age=31536000, immutable' : 'public, max-age=86400';
+  const st = fs.statSync(f);
+  res.writeHead(code, { 'content-type': TYPES[ext] || 'application/octet-stream', 'cache-control': cache, 'content-length': st.size, 'last-modified': st.mtime.toUTCString() });
+  if (req.method === 'HEAD') return res.end();
+  fs.createReadStream(f).pipe(res);
+}
+
 const server = http.createServer(async (req, res) => {
   const u = new URL(req.url || '/', 'http://x');
   const p = u.pathname;
@@ -93,13 +108,17 @@ const server = http.createServer(async (req, res) => {
       const chain = await verifyChain(lines.map(({ run, ...r }: any) => r));
       return json(res, 200, { usage, audit: { records: lines.length, ...chain }, models: { planner: cfg.plannerModel, vision: cfg.visionModel, ...cfg.guardModels } });
     }
-    // static UI
-    const f = path.join(PUBLIC, p === '/' ? 'index.html' : path.normalize(p).replace(/^(\.\.[/\\])+/, ''));
-    if (f.startsWith(PUBLIC) && fs.existsSync(f) && fs.statSync(f).isFile()) {
-      const type = ({ '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' } as Record<string, string>)[path.extname(f)] || 'application/octet-stream';
-      res.writeHead(200, { 'content-type': type, 'cache-control': 'no-cache' }); return fs.createReadStream(f).pipe(res);
+    if (p.startsWith('/api/')) return json(res, 404, { error: 'not found' });
+    // static UI: files under public/, a folder serves its index.html, everything else is an HTML 404
+    let dp = '/404.html'; try { dp = decodeURIComponent(p); } catch { /* malformed escape: answer 404 */ }
+    const rel = path.normalize(dp).replace(/^(\.\.[/\\])+/, '');
+    let f = path.join(PUBLIC, rel);
+    if (f.startsWith(PUBLIC) && fs.existsSync(f) && fs.statSync(f).isDirectory()) {
+      if (!p.endsWith('/')) { res.writeHead(301, { location: p + '/' + u.search }); return res.end(); }
+      f = path.join(f, 'index.html');
     }
-    json(res, 404, { error: 'not found' });
+    if (f.startsWith(PUBLIC + path.sep) && fs.existsSync(f) && fs.statSync(f).isFile() && !path.basename(f).startsWith('404')) return sendFile(req, res, f, 200, u.searchParams.has('v'));
+    return sendFile(req, res, path.join(PUBLIC, '404.html'), 404, false);
   } catch (e) { json(res, 500, { error: String((e as Error).message || e).slice(0, 200) }); }
 });
 server.listen(PORT, () => console.log(JSON.stringify({ desk: PORT, portal: cfg.portalOrigin, planner: cfg.plannerModel, vision: cfg.visionModel })));

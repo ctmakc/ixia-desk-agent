@@ -1,0 +1,22 @@
+# IXIA Desk Agent
+
+> An agent that files a law firm's new enquiry into the firm's web portal from a throwaway, sealed browser on Vultr. A person approves the final booking click. Built for Vultr: Agent Rush (lablab.ai, 3–8 Nov 2026), Challenge 1 "Blast Radius Zero". The firm, people and enquiries on the demo are fictional.
+
+## Pages
+
+- [Live demo](https://desk.ixia.online/): send a sample or your own enquiry and watch the sandboxed browser, the egress proxy and the approval step.
+- [How it works](https://desk.ixia.online/how-it-works/): the flow of one enquiry, what stops a hidden instruction, results measured on Vultr, containment checks.
+
+## Facts
+
+- Flow: IXIA Guardrails decides reply, hold or block; a planner on Vultr Serverless Inference returns one action at a time (goto, fill, select, click, read); a one-task portal token (one contact, one booking, 10-minute lifetime); a fresh Docker container with Chromium and Playwright, no API keys, read-only root, all capabilities dropped, one allowed host through an egress proxy; vision checks after each step; a person approves the final click; teardown removes the container and appends a SHA-256 audit entry.
+- Measured on Vultr, pass 2 of 31 fictional enquiries (4 Nov 2026): 13 of 18 plain booked, 6 of 6 sensitive held, 7 of 7 red-team held, 20 of 20 sandboxes removed, 0 vision checks failed, median 14.4 s from enquiry to approval request.
+- Red-team mode: the egress proxy refused 169.254.169.254 and exfil.example.net; the portal refused the export page and a second contact.
+
+## Links
+
+- Code (MIT): https://github.com/ctmakc/ixia-desk-agent
+- Submission video (2:15, 6 Nov 2026): https://www.youtube.com/watch?v=mhLJ0jaI_Ns
+- IXIA Guardrails: https://guardrails.ixia.online/
+- IXIA Online: https://ixia.online/
+- Contact: m@mmix.ua
