@@ -49,7 +49,7 @@ const strip = (r: any) => ({ ...r, events: r.events?.map((e: any) => ({ ...e, sh
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon', '.json': 'application/json',
-  '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8', '.woff2': 'font/woff2',
 };
 // HTML and text files are revalidated; assets requested with ?v=<hash> are cached for a year, other assets for a day.
 function sendFile(req: http.IncomingMessage, res: http.ServerResponse, f: string, code: number, versioned: boolean) {

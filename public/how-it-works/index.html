@@ -21,18 +21,18 @@
 <meta property="og:image:alt" content="IXIA Desk Agent cover: the sandbox stamped REMOVED after a run">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
-<link rel="stylesheet" href="/app.css?v=46f0e95dc7">
-<link rel="preload" as="image" href="/img/sealed-browser.webp?v=1fb053f0c7" type="image/webp" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/bricolage-latin.woff2?v=a79fdb52d4" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin.woff2?v=8f704806db" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/jetbrains-mono-latin.woff2?v=83c005d49d" crossorigin>
+<link rel="stylesheet" href="/app.css?v=eb4f3d16ad">
+<link rel="preload" as="image" href="/img/sealed-browser.webp?v=1fb053f0c7" imagesrcset="/img/sealed-browser-640.webp?v=710dd5b3a0 640w, /img/sealed-browser.webp?v=1fb053f0c7 1200w" imagesizes="(max-width: 980px) calc(100vw - 32px), 56vw" type="image/webp" fetchpriority="high">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"TechArticle","@id":"https://desk.ixia.online/how-it-works/#article","headline":"How IXIA Desk Agent contains a browser agent on Vultr","description":"How the desk agent works: Guardrails first, one action at a time, a one-task token, a sealed Docker browser with one exit, vision checks, human approval, audit chain.","url":"https://desk.ixia.online/how-it-works/","mainEntityOfPage":"https://desk.ixia.online/how-it-works/","image":["https://desk.ixia.online/og.jpg","https://desk.ixia.online/img/sealed-browser.webp"],"datePublished":"2026-12-05T17:45:00-05:00","dateModified":"2026-12-05T17:45:00-05:00","inLanguage":"en","author":{"@type":"Organization","name":"IXIA Online","url":"https://ixia.online"},"publisher":{"@type":"Organization","name":"IXIA Online","url":"https://ixia.online","logo":{"@type":"ImageObject","url":"https://ixia.online/favicon.svg"}},"about":{"@type":"WebApplication","name":"IXIA Desk Agent","url":"https://desk.ixia.online/"}},
 {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"IXIA Desk Agent","item":"https://desk.ixia.online/"},{"@type":"ListItem","position":2,"name":"How it works","item":"https://desk.ixia.online/how-it-works/"}]}
 ]}
 </script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-9N1KCCHE93');addEventListener('load',()=>setTimeout(()=>{const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-9N1KCCHE93';document.head.appendChild(s)},3000));</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-9N1KCCHE93');(()=>{let d=0;const go=()=>{if(d)return;d=1;const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-9N1KCCHE93';document.head.appendChild(s)};['pointerdown','keydown','scroll','touchstart'].forEach(e=>addEventListener(e,go,{once:true,passive:true}));addEventListener('load',()=>setTimeout(go,8000))})();</script>
 </head>
 <body>
 <header>
@@ -48,7 +48,7 @@
     <div class="acts"><a class="btn" href="/#demo">Try the demo</a><a class="btn ghost" href="https://github.com/ctmakc/ixia-desk-agent">Read the code</a></div>
   </div>
   <figure>
-    <img src="/img/sealed-browser.webp?v=1fb053f0c7" width="1200" height="675" fetchpriority="high" alt="Submission deck slide: the sealed browser and its limits">
+    <img src="/img/sealed-browser.webp?v=1fb053f0c7" srcset="/img/sealed-browser-640.webp?v=710dd5b3a0 640w, /img/sealed-browser.webp?v=1fb053f0c7 1200w" sizes="(max-width: 980px) calc(100vw - 32px), 56vw" width="1200" height="675" fetchpriority="high" alt="Submission deck slide: the sealed browser and its limits">
     <figcaption>From the submission deck: no keys inside, one exit, hard limits, scope in the portal.</figcaption>
   </figure>
 </section>

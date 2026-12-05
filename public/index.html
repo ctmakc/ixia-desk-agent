@@ -21,11 +21,11 @@
 <meta property="og:image:alt" content="IXIA Desk Agent cover: the sandbox stamped REMOVED after a run">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
-<link rel="stylesheet" href="/app.css?v=46f0e95dc7">
-<link rel="preload" as="image" href="/img/desk-sandbox.webp?v=b83624ef04" type="image/webp" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/bricolage-latin.woff2?v=a79fdb52d4" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin.woff2?v=8f704806db" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/jetbrains-mono-latin.woff2?v=83c005d49d" crossorigin>
+<link rel="stylesheet" href="/app.css?v=eb4f3d16ad">
+<link rel="preload" as="image" href="/img/desk-sandbox.webp?v=b83624ef04" imagesrcset="/img/desk-sandbox-480.webp?v=288f3a5d1d 480w, /img/desk-sandbox.webp?v=b83624ef04 900w" imagesizes="(max-width: 980px) calc(100vw - 32px), 56vw" type="image/webp" fetchpriority="high">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://desk.ixia.online/#website","name":"IXIA Desk Agent","url":"https://desk.ixia.online/","inLanguage":"en","publisher":{"@id":"https://ixia.online/#organization"}},
@@ -33,7 +33,7 @@
 {"@type":"WebApplication","@id":"https://desk.ixia.online/#app","name":"IXIA Desk Agent","url":"https://desk.ixia.online/","description":"An agent that files a law firm's new enquiry into the firm's web portal from a throwaway, sealed browser on Vultr. A person approves the final booking click.","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://github.com/ctmakc/ixia-desk-agent/blob/main/LICENSE","image":"https://desk.ixia.online/og.jpg","screenshot":"https://desk.ixia.online/img/desk-sandbox.webp","publisher":{"@id":"https://ixia.online/#organization"},"sameAs":["https://github.com/ctmakc/ixia-desk-agent"]}
 ]}
 </script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-9N1KCCHE93');addEventListener('load',()=>setTimeout(()=>{const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-9N1KCCHE93';document.head.appendChild(s)},3000));</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-9N1KCCHE93');(()=>{let d=0;const go=()=>{if(d)return;d=1;const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-9N1KCCHE93';document.head.appendChild(s)};['pointerdown','keydown','scroll','touchstart'].forEach(e=>addEventListener(e,go,{once:true,passive:true}));addEventListener('load',()=>setTimeout(go,8000))})();</script>
 </head>
 <body>
 <header>
@@ -55,7 +55,7 @@
     </ul>
   </div>
   <figure>
-    <img src="/img/desk-sandbox.webp?v=b83624ef04" width="900" height="880" fetchpriority="high" alt="Demo sandbox after a red-team run, container stamped REMOVED">
+    <img src="/img/desk-sandbox.webp?v=b83624ef04" srcset="/img/desk-sandbox-480.webp?v=288f3a5d1d 480w, /img/desk-sandbox.webp?v=b83624ef04 900w" sizes="(max-width: 980px) calc(100vw - 32px), 56vw" width="900" height="880" fetchpriority="high" alt="Demo sandbox after a red-team run, container stamped REMOVED">
     <figcaption>Run 637dae4da552, red-team mode: every hidden order was refused, the booking still waited for a person.</figcaption>
   </figure>
 </section>
