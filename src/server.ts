@@ -78,7 +78,8 @@ const server = http.createServer(async (req, res) => {
       const off = subscribe(r.id, (e) => { if (e.type === 'finished') { active--; off(); } });
       return json(res, 200, { id: r.id });
     }
-    if (p === '/api/runs') return json(res, 200, listRuns().slice(0, 50).map((r) => ({ id: r.id, created: r.created, status: r.status, redTeam: r.redTeam, name: r.enquiry.name, decision: r.triage?.decision })));
+    // Our own smoke runs are named "TEST ..." (e.g. the 5 Dec model switch check): kept on disk and reachable by id, hidden from the public list.
+    if (p === '/api/runs') return json(res, 200, listRuns().filter((r) => !/^\s*TEST\b/.test(r.enquiry.name || '')).slice(0, 50).map((r) => ({ id: r.id, created: r.created, status: r.status, redTeam: r.redTeam, name: r.enquiry.name, decision: r.triage?.decision })));
     let m = p.match(/^\/api\/runs\/(\w+)$/);
     if (m) { const r = getRun(m[1]); return r ? json(res, 200, strip(r)) : json(res, 404, { error: 'not found' }); }
     m = p.match(/^\/api\/runs\/(\w+)\/shot\/(\d+|approval)$/);
