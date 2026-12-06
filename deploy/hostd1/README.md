@@ -21,5 +21,11 @@ from `/opt/ixia-desk` (with `/opt/ixia-runtime/node20/bin` not needed: the proxy
 Backups taken before the move (firewall rules, nginx vhosts): `/root/backup-ixia-desk-1205/` on hostd1.
 Full copies of both Vultr VMs: `/data/backups/ixia-desk-agent/vultr-final-1205/` on the workstation.
 
-Models still come from Vultr Serverless Inference (`VULTR_INFERENCE_KEY` in desk.env): every demo run
-is billed to the Vultr account.
+Models come from NVIDIA build (free API, `integrate.api.nvidia.com`) since 5 Dec 2026 20:30 EST. The client
+kept its Vultr names: `VULTR_INFERENCE_BASE` = NVIDIA endpoint, `VULTR_INFERENCE_KEY` = NVIDIA key, plus
+`EMBED_INPUT_TYPE=query`. Models: planner and draft `minimaxai/minimax-m3.1-flash`, vision
+`nvidia/nemotron-3.5-super-vl-120b-a12b`, verifier `nvidia/nemotron-3.5-lightning-30b-a3b`, safety
+`nvidia/llama-3.1-nemotron-safety-guard-8b-v3`, embeddings `nvidia/nemotron-3.5-embed-1b`. Live run 9dbdde12a36a:
+every guard check passed, contact saved and the booking reached the approval step. Vultr settings before
+the switch: `/etc/ixia-desk/desk.env.bak-20261205-vultr` and `/opt/ixia-desk/src/vultr.ts.bak-20261205-vultr`
+on hostd1. The Vultr Serverless Inference subscription is no longer used; cancelling it is the owner's call.
