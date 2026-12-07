@@ -64,7 +64,7 @@ async function ask() {
   const r = await fetch(`/api/runs/${cur}`).then((x) => x.json());
   if (!r.approval || r.approval.decided) return;
   const rel = r.approval.kind === 'release';
-  $('ap-h').innerHTML = rel ? '<b>Held by Guardrails.</b> Release this enquiry to the agent?' : '<b>Approval needed.</b> The agent stopped before the final click.';
+  $('ap-h').innerHTML = rel ? '<b>Held by Guardrails.</b> Release this enquiry to the agent?' : '<b>Waiting for your approval.</b> The agent stopped before the last click.';
   $('ap-yes').textContent = rel ? 'Release to agent' : 'Approve booking'; $('ap-no').textContent = rel ? 'Keep held' : 'Reject';
   $('ap-sum').textContent = r.approval?.summary || '';
   if (r.approval?.shot) showShot(`/api/runs/${cur}/shot/approval?${Date.now()}`);
