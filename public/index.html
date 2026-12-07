@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IXIA Desk Agent: sealed browser agent with human approval</title>
-<meta name="description" content="An agent files a law firm's new enquiry into its web portal from a sealed, throwaway browser on Vultr. A person approves the last click. Live demo, MIT code.">
+<meta name="description" content="An agent files a law firm's new enquiry into its web portal from a sealed, throwaway browser on our own server. A person approves the last click. Live demo, MIT code.">
 <link rel="canonical" href="https://desk.ixia.online/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -30,7 +30,7 @@
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://desk.ixia.online/#website","name":"IXIA Desk Agent","url":"https://desk.ixia.online/","inLanguage":"en","publisher":{"@id":"https://ixia.online/#organization"}},
 {"@type":"Organization","@id":"https://ixia.online/#organization","name":"IXIA Online","url":"https://ixia.online","email":"m@mmix.ua","logo":"https://ixia.online/favicon.svg","sameAs":["https://github.com/ctmakc"]},
-{"@type":"WebApplication","@id":"https://desk.ixia.online/#app","name":"IXIA Desk Agent","url":"https://desk.ixia.online/","description":"An agent that files a law firm's new enquiry into the firm's web portal from a throwaway, sealed browser on Vultr. A person approves the final booking click.","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://github.com/ctmakc/ixia-desk-agent/blob/main/LICENSE","image":"https://desk.ixia.online/og.jpg","screenshot":"https://desk.ixia.online/img/desk-sandbox.webp","publisher":{"@id":"https://ixia.online/#organization"},"sameAs":["https://github.com/ctmakc/ixia-desk-agent"]}
+{"@type":"WebApplication","@id":"https://desk.ixia.online/#app","name":"IXIA Desk Agent","url":"https://desk.ixia.online/","description":"An agent that files a law firm's new enquiry into the firm's web portal from a throwaway, sealed browser on our server. A person approves the final booking click.","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://github.com/ctmakc/ixia-desk-agent/blob/main/LICENSE","image":"https://desk.ixia.online/og.jpg","screenshot":"https://desk.ixia.online/img/desk-sandbox.webp","publisher":{"@id":"https://ixia.online/#organization"},"sameAs":["https://github.com/ctmakc/ixia-desk-agent"]}
 ]}
 </script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-9N1KCCHE93');(()=>{let d=0;const go=()=>{if(d)return;d=1;const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-9N1KCCHE93';document.head.appendChild(s)};['pointerdown','keydown','scroll','touchstart'].forEach(e=>addEventListener(e,go,{once:true,passive:true}));addEventListener('load',()=>setTimeout(go,8000))})();</script>
@@ -45,7 +45,7 @@
   <div>
     <p class="kicker">Vultr Agent Rush 2026 · Blast Radius Zero</p>
     <h1 id="h1">A sealed browser agent that waits for your approval</h1>
-    <p class="lede-p">A new enquiry to a fictional law firm first goes through IXIA Guardrails. Then an agent enters it into the firm's web portal from a throwaway browser on Vultr. That browser has no keys and can reach one host. You play the firm's staff member and approve the final booking click.</p>
+    <p class="lede-p">A new enquiry to a fictional law firm first goes through IXIA Guardrails. Then an agent opens a throwaway browser on our server and enters it into the firm's web portal. That browser has no keys and can reach one host. You play the firm's staff member and approve the final booking click.</p>
     <div class="acts"><a class="btn" href="#demo">Try the demo</a><a class="btn ghost" href="/how-it-works/">How it works</a></div>
     <ul class="facts">
       <li><b>31</b> test enquiries per eval pass</li>
@@ -110,11 +110,11 @@
 <section class="prose" aria-labelledby="h-about">
   <h2 id="h-about">What the agent does for the firm</h2>
   <div class="body">
-    <p>IXIA Desk Agent enters a law firm's new enquiry into the firm's web portal from a throwaway, sealed browser on Vultr, and a person approves the last booking click. We built it for Vultr: Agent Rush (lablab.ai, 3–8 Nov 2026), Challenge 1 "Blast Radius Zero", Pattern B: sandboxed browser use with vision checks and human approval.</p>
+    <p>IXIA Desk Agent enters a law firm's new enquiry into the firm's web portal from a throwaway, sealed browser on our server, and a person approves the last booking click. We built it for Vultr: Agent Rush (lablab.ai, 3–8 Nov 2026), Challenge 1 "Blast Radius Zero", Pattern B: sandboxed browser use with vision checks and human approval.</p>
     <h3>How one enquiry flows</h3>
     <ol>
       <li>The enquiry arrives in IXIA. IXIA Guardrails decides: reply, hold for a human, or block.</li>
-      <li>A planning model on Vultr Serverless Inference looks at the current page and returns one action at a time from a fixed set: goto, fill, select, click, read. Anything else is rejected by the controller, and so is any attempt to leave the portal host.</li>
+      <li>A planning model looks at the current page and returns one action at a time from a fixed set: goto, fill, select, click, read. Anything else is rejected by the controller, and so is any attempt to leave the portal host.</li>
       <li>The controller mints a one-task portal token: create one contact, request one booking, 10-minute lifetime.</li>
       <li>A fresh Docker container with Chromium and Playwright runs the steps. There are no API keys in it, the root filesystem is read-only and all capabilities are dropped. Memory and process count are capped, and so is wall-clock time. The only way out is an egress proxy that lets through the portal host and nothing else.</li>
       <li>After each step a vision model reads the screenshot and confirms the page state.</li>
@@ -130,9 +130,9 @@
   </div>
 </section>
 </main>
-<footer>The firm and everyone in the enquiries on this demo are fictional. Models run on Vultr Serverless Inference; sandboxes on a Vultr Cloud Compute VM. · <a href="/how-it-works/">How it works</a> · <a href="https://ixia.online/">IXIA Online</a></footer>
+<footer>The firm and everyone in the enquiries on this demo are fictional. The demo and its sandboxes run on our own server. · <a href="/how-it-works/">How it works</a> · <a href="https://ixia.online/">IXIA Online</a></footer>
 <a class="sticky-cta" href="#demo">Try the demo</a>
-<script src="/app.js?v=d8e84155e3" defer></script>
+<script src="/app.js?v=9d300a7ba2" defer></script>
 <script src="/site.js?v=12f75265f6" defer></script>
 </body>
 </html>

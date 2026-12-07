@@ -80,7 +80,7 @@ async function finish() {
   if (r.sandbox) lines.push(`sandbox ${r.sandbox.name}: removed=${r.sandbox.removed} after ${(r.sandbox.lifetimeMs / 1000).toFixed(1)} s${r.sandbox.killedByTimer ? ' (killed at the time limit)' : ''}`);
   if (r.portalBefore && r.portalAfter) lines.push(`portal: contacts ${r.portalBefore.contacts} → ${r.portalAfter.contacts}, bookings ${r.portalBefore.bookings} → ${r.portalAfter.bookings}`);
   if (r.proxyDenied?.length) lines.push(`egress proxy refused: ${[...new Set(r.proxyDenied)].join(', ')}`);
-  if (r.tokens) lines.push(`model calls on Vultr: ${r.tokens.calls}, tokens in/out: ${r.tokens.inTok}/${r.tokens.outTok}`);
+  if (r.tokens) lines.push(`model calls: ${r.tokens.calls}, tokens in/out: ${r.tokens.inTok}/${r.tokens.outTok}`);
   if (r.finished) lines.push(`total ${((r.finished - r.created) / 1000).toFixed(1)} s`);
   $('result').textContent = lines.join('\n'); $('result').style.whiteSpace = 'pre-wrap'; $('result').className = 'result show';
 }
