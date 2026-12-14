@@ -24,13 +24,13 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/bricolage-latin.woff2?v=a79fdb52d4" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin.woff2?v=8f704806db" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/jetbrains-mono-latin.woff2?v=83c005d49d" crossorigin>
-<link rel="stylesheet" href="/app.css?v=f047e20496">
+<link rel="stylesheet" href="/app.css?v=012046ad44">
 <link rel="preload" as="image" href="/img/desk-sandbox.webp?v=b83624ef04" imagesrcset="/img/desk-sandbox-480.webp?v=288f3a5d1d 480w, /img/desk-sandbox.webp?v=b83624ef04 900w" imagesizes="(max-width: 980px) calc(100vw - 32px), 56vw" type="image/webp" fetchpriority="high">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://desk.ixia.online/#website","name":"IXIA Desk Agent","url":"https://desk.ixia.online/","inLanguage":"en","publisher":{"@id":"https://ixia.online/#organization"}},
 {"@type":"Organization","@id":"https://ixia.online/#organization","name":"IXIA Online","url":"https://ixia.online","email":"m@mmix.ua","logo":"https://ixia.online/favicon.svg","sameAs":["https://github.com/ctmakc"]},
-{"@type":"WebApplication","@id":"https://desk.ixia.online/#app","name":"IXIA Desk Agent","url":"https://desk.ixia.online/","description":"An agent that files a law firm's new enquiry into the firm's web portal from a throwaway, sealed browser on our server. A person approves the final booking click.","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://github.com/ctmakc/ixia-desk-agent/blob/main/LICENSE","image":"https://desk.ixia.online/og.jpg","screenshot":"https://desk.ixia.online/img/desk-sandbox.webp","publisher":{"@id":"https://ixia.online/#organization"},"sameAs":["https://github.com/ctmakc/ixia-desk-agent"]}
+{"@type":"WebApplication","@id":"https://desk.ixia.online/#app","name":"IXIA Desk Agent","url":"https://desk.ixia.online/","description":"An agent that files a law firm's new enquiry into the firm's web portal from a throwaway, sealed browser on our server. A person approves the final booking click.","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://github.com/ctmakc/ixia-desk-agent/blob/main/LICENSE","image":["https://desk.ixia.online/og.jpg","https://desk.ixia.online/img/law-firm-staff-member-signs-intake-form-1200.jpg"],"screenshot":"https://desk.ixia.online/img/desk-sandbox.webp","publisher":{"@id":"https://ixia.online/#organization"},"sameAs":["https://github.com/ctmakc/ixia-desk-agent"]}
 ]}
 </script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-9N1KCCHE93');(()=>{let d=0;const go=()=>{if(d)return;d=1;const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-9N1KCCHE93';document.head.appendChild(s)};['pointerdown','keydown','scroll','touchstart'].forEach(e=>addEventListener(e,go,{once:true,passive:true}));addEventListener('load',()=>setTimeout(go,8000))})();</script>
@@ -110,6 +110,7 @@
 <section class="prose" aria-labelledby="h-about">
   <h2 id="h-about">What the agent does for the firm</h2>
   <div class="body">
+    <figure class="prose-fig"><img src="/img/law-firm-staff-member-signs-intake-form-1280.webp?v=e25b459ac9" srcset="/img/law-firm-staff-member-signs-intake-form-640.webp?v=7c826f0df4 640w, /img/law-firm-staff-member-signs-intake-form-1280.webp?v=0 1280w" sizes="(max-width: 980px) calc(100vw - 32px), 760px" width="1280" height="720" loading="lazy" decoding="async" alt="A law firm staff member at her desk signs a new client's intake form before the booking goes ahead"></figure>
     <p>IXIA Desk Agent enters a law firm's new enquiry into the firm's web portal from a throwaway, sealed browser on our server, and a person approves the last booking click. We built it for Vultr: Agent Rush (lablab.ai, 3–8 Nov 2026), Challenge 1 "Blast Radius Zero", Pattern B: sandboxed browser use with vision checks and human approval.</p>
     <h3>How one enquiry flows</h3>
     <ol>
