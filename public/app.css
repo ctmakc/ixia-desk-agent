@@ -151,3 +151,5 @@ footer a{color:var(--muted)}
   .sticky-cta.on{transform:none}
   body{padding-bottom:76px}
 }
+/* iPhone does not zoom the page on focus: form fields are at least 16px on phones */
+@media (max-width:820px){input,textarea,select{font-size:16px}}
