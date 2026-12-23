@@ -4,3 +4,6 @@ node_modules/
 runs/
 video/out/
 docs/slides/slides.html
+
+# internal notes stay out of the public repo
+/deploy/hostd1
